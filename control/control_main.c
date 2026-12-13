@@ -9,20 +9,27 @@ static uint32_t control_ticks;
 static volatile uint32_t experiment_time_ms;
 static volatile bool test_finished;
 
-static float Motor_GetReference(uint32_t t)
+static float Motor_1_GetReference(uint32_t t)
 {
-    if (t < 1000u)
-        return 0.0f;
-    if (t < 3000u)
-        return 20.0f;
-    if (t < 5000u)
-        return 50.0f;
-    if (t < 8000u)
-        return 100.0f;
-    if (t < 11000u)
-        return 150.0f;
-    if (t < 14000u)
-        return 50.0f;
+    if (t < 1000u)  return 0.0f;
+    if (t < 3000u)  return 50.0f;
+    if (t < 5000u)  return 50.0f;
+    if (t < 8000u)  return 150.0f;
+    if (t < 11000u) return 100.0f;
+    if (t < 14000u) return 0.0f;
+
+    return 0.0f;
+}
+
+static float Motor_2_GetReference(uint32_t t)
+{
+    if (t < 1000u)  return 0.0f;
+    if (t < 3000u)  return 0.0f;
+    if (t < 5000u)  return 100.0f;
+    if (t < 8000u)  return 100.0f;
+    if (t < 11000u) return 150.0f;
+    if (t < 14000u) return 50.0f;
+
     return 0.0f;
 }
 
@@ -37,23 +44,35 @@ static void Control_Update(void)
 {
     if (test_finished)
         return;
+
     uint32_t t = control_ticks++ * CONTROL_PERIOD_MS;
+
     experiment_time_ms = t;
+
     if (t >= TEST_DURATION_MS)
     {
         StopTest();
         return;
     }
-    float ref = Motor_GetReference(t);
-    Motor_Update(&motor1, (TEST_MODE & 1u) ? ref : 0.0f);
+
+    float ref1 = Motor_1_GetReference(t);
+    float ref2 = Motor_2_GetReference(t);
+
+    Motor_Update(&motor1, (TEST_MODE & 1u) ? ref1 : 0.0f);
+
     if (motor1.telemetry.fault)
     {
         StopTest();
         return;
     }
-    Motor_Update(&motor2, (TEST_MODE & 2u) ? ref : 0.0f);
+
+    Motor_Update(&motor2, (TEST_MODE & 2u) ? ref2 : 0.0f);
+
     if (motor2.telemetry.fault)
+    {
         StopTest();
+        return;
+    }
 }
 
 static void SendTelemetry(void)
