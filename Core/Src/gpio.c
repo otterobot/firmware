@@ -45,24 +45,24 @@ void MX_GPIO_Init(void)
   __HAL_RCC_GPIOB_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOC, MOTOR_1_SLP_Pin|MOTOR_2_SLP_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOC, MOTOR_2_PH_Pin|MOTOR_1_SLP_Pin|MOTOR_2_SLP_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(MOTOR_PH_GPIO_Port, MOTOR_PH_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(MOTOR_1_PH_GPIO_Port, MOTOR_1_PH_Pin, GPIO_PIN_RESET);
 
-  /*Configure GPIO pins : MOTOR_1_SLP_Pin MOTOR_2_SLP_Pin */
-  GPIO_InitStruct.Pin = MOTOR_1_SLP_Pin|MOTOR_2_SLP_Pin;
+  /*Configure GPIO pins : MOTOR_2_PH_Pin MOTOR_1_SLP_Pin MOTOR_2_SLP_Pin */
+  GPIO_InitStruct.Pin = MOTOR_2_PH_Pin|MOTOR_1_SLP_Pin|MOTOR_2_SLP_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
 
-  /*Configure GPIO pin : MOTOR_PH_Pin */
-  GPIO_InitStruct.Pin = MOTOR_PH_Pin;
+  /*Configure GPIO pin : MOTOR_1_PH_Pin */
+  GPIO_InitStruct.Pin = MOTOR_1_PH_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(MOTOR_PH_GPIO_Port, &GPIO_InitStruct);
+  HAL_GPIO_Init(MOTOR_1_PH_GPIO_Port, &GPIO_InitStruct);
 
 }
 

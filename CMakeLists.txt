@@ -47,6 +47,7 @@ target_sources(${CMAKE_PROJECT_NAME} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/control/control_main.c
     ${CMAKE_CURRENT_SOURCE_DIR}/control/pi_controller.c
     ${CMAKE_CURRENT_SOURCE_DIR}/control/speed_estimator.c
+    ${CMAKE_CURRENT_SOURCE_DIR}/control/motor_controller.c
 )
 
 # Add include paths
